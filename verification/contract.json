@@ -1,0 +1,8 @@
+{
+  "scope": "RFC 5389 STUN Binding Response (0x0101) 与 XOR-MAPPED-ADDRESS (0x0020) 二进制解码：校验魔数、事务 ID 与端口/IPv4 异或还原。",
+  "domain": "合法 STUN 响应、错误魔数、事务 ID 失配、缺失属性与短包组合。",
+  "mutant": [
+    "magic != 0x2112a442",
+    "magic == 0x2112a442"
+  ]
+}
