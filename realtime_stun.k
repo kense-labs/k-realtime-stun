@@ -1,6 +1,6 @@
 namespace realtime_stun;
 import std;
-import .internal.core;
+import .internal.realtime_stun_core;
 
 struct StunMapping {
     ok:   bool = false,
@@ -22,12 +22,12 @@ fn read_mapping(pkt: const u8[:], want_txid: const u8[:]) -> StunMapping {
     if pkt.len < 20 || want_txid.len != 12 {
         return StunMapping { ok: false, rc: 1, .. };
     }
-    let mtype = core::u16_be(pkt, 0);
-    let mlen = core::u16_be(pkt, 2);
+    let mtype = realtime_stun_core::u16_be(pkt, 0);
+    let mlen = realtime_stun_core::u16_be(pkt, 2);
     if mtype != 0x0101 || (mlen % 4) != 0 || 20 + mlen != pkt.len {
         return StunMapping { ok: false, rc: 1, .. };
     }
-    let magic = core::u32_be(pkt, 4);
+    let magic = realtime_stun_core::u32_be(pkt, 4);
     if magic != 0x2112a442 {
         return StunMapping { ok: false, rc: 2, .. };
     }
@@ -38,15 +38,15 @@ fn read_mapping(pkt: const u8[:], want_txid: const u8[:]) -> StunMapping {
     }
     var pos: i64 = 20;
     while pos + 4 <= pkt.len {
-        let atype = core::u16_be(pkt, pos);
-        let alen = core::u16_be(pkt, pos + 2);
+        let atype = realtime_stun_core::u16_be(pkt, pos);
+        let alen = realtime_stun_core::u16_be(pkt, pos + 2);
         let padded = (alen + 3) & ~3;
         if pos + 4 + padded > pkt.len {
             return StunMapping { ok: false, rc: 1, .. };
         }
         if atype == 0x0020 && alen == 8 && pkt[pos + 5] == 1 {
-            let xport = core::u16_be(pkt, pos + 6) ^ 0x2112;
-            let xip = core::u32_be(pkt, pos + 8) ^ 0x2112a442;
+            let xport = realtime_stun_core::u16_be(pkt, pos + 6) ^ 0x2112;
+            let xip = realtime_stun_core::u32_be(pkt, pos + 8) ^ 0x2112a442;
             return StunMapping { ok: true, rc: 0, port: xport, ipv4: xip };
         }
         pos += 4 + padded;

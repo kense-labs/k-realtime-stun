@@ -1,6 +1,6 @@
 package {
     name = "realtime_stun"
-    version = "0.1.0"
+    version = "0.1.1"
     license = "MIT"
     edition = "2026"
     description = "K0548 K 公网地址发现 (网络服务 / 实时媒体传输)"
