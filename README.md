@@ -1,6 +1,6 @@
 # k-realtime-stun
 
-K0548 · 公网地址发现 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0548 · 公网地址发现 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 5389 STUN Binding Response (0x0101) 与 XOR-MAPPED-ADDRESS (0x0020) 二进制解码：校验魔数、事务 ID 与端口/IPv4 异或还原。
 
@@ -11,7 +11,7 @@ RFC 5389 STUN Binding Response (0x0101) 与 XOR-MAPPED-ADDRESS (0x0020) 二进�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import realtime_stun;`：
 
 ```sh
-k add kense-labs/k-realtime-stun --version "^0.1.0"
+k add kense-labs/k-realtime-stun --version "^0.1.1"
 k lock
 k audit
 ```
