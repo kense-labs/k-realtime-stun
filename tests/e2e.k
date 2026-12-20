@@ -25,5 +25,22 @@ fn main() {
     // 03: isolated replay
     let r2 = realtime_stun::read_mapping(pkt[..], "TXID12345678");
     assert(r2.ok && r2.port == 5000);
+    // diagnostic coverage
+    assert(realtime_stun::stun_diagnostic(0) == "ok");
+    assert(realtime_stun::stun_diagnostic(1) == "malformed_stun_header");
+    assert(realtime_stun::stun_diagnostic(2) == "invalid_stun_magic_cookie");
+    assert(realtime_stun::stun_diagnostic(3) == "transaction_id_mismatch");
+    assert(realtime_stun::stun_diagnostic(4) == "missing_xor_mapped_address");
+    assert(realtime_stun::stun_diagnostic(99) == "unknown_stun_error");
+    assert(realtime_stun::stun_diagnostic(-1) == "unknown_stun_error");
+    // edge coverage
+    let e4 = realtime_stun::read_mapping("short", "TXID12345678");
+    assert(!e4.ok && e4.rc == 1);
+    let e5 = realtime_stun::read_mapping("\x00\x01\0\0\x21\x12\xa4\x42TXID12345678", "TXID12345678");
+    assert(!e5.ok && e5.rc == 1);
+    let e6 = realtime_stun::read_mapping("\x01\x01\0\x04\x21\x12\xa4\x42TXID12345678\0\x20\0\x08", "TXID12345678");
+    assert(!e6.ok && e6.rc == 1);
+    let e7 = realtime_stun::read_mapping("\x01\x01\0\x04\x21\x12\xa4\x42TXID12345678\x80\x22\0\0", "TXID12345678");
+    assert(!e7.ok && e7.rc == 4);
     print("E2E OK");
 }
