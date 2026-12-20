@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `fe6462c0028f5c4e620c9ef6c41f9cbbff4fa856`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `96383069d7b5c61afcec8688da31a70131ad393b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为RFC 5389 STUN Binding Response (0x0101) 与 XOR-MAPPED-ADDRESS (0x0020) 二进制解码：校验魔数、事务 ID 与端口/IPv4 异或还原。
 - [独立判据及枚举](model.k) 生成 8 个观察值，期望为真的有 1 个，为假的有 7 个。
 - 输入边界为合法 STUN 响应、错误魔数、事务 ID 失配、缺失属性与短包组合。
